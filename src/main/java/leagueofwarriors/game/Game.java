@@ -102,7 +102,8 @@ public class Game {
 
         System.out.println("Choose a character:");
         for (int i = 0; i < characters.size(); i++) {
-            System.out.println(i + ") " + characters.get(i).getName());
+            System.out.println(i + ") " + characters.get(i).getName()
+                    + " (Lv " + characters.get(i).getLevel() + ")");
         }
 
         int choice = -1;
@@ -156,7 +157,9 @@ public class Game {
         System.out.println("An enemy appears!");
 
         while (currentCharacter.isAlive() && enemy.isAlive()) {
-            System.out.println("Your HP: " + currentCharacter.getLife()
+            System.out.println("Lv " + currentCharacter.getLevel()
+                    + " | XP " + currentCharacter.getExperience() + "/" + (currentCharacter.getLevel() * 100)
+                    + " | Your HP: " + currentCharacter.getLife()
                     + " (mana: " + currentCharacter.getMana() + ")"
                     + " | Enemy HP: " + enemy.getLife());
             System.out.print("Action (attack/fire/ice/earth): ");
@@ -181,7 +184,10 @@ public class Game {
 
             if (!enemy.isAlive()) {
                 System.out.println("You defeated the enemy!");
-                currentCharacter.gainExperience(20);
+                int levelsGained = currentCharacter.gainExperience(20);
+                if (levelsGained > 0) {
+                    System.out.println("Level up! You are now level " + currentCharacter.getLevel() + ".");
+                }
                 break;
             }
 
@@ -235,6 +241,8 @@ public class Game {
                 characterJson.put("strength", character.getStrength());
                 characterJson.put("charisma", character.getCharisma());
                 characterJson.put("dexterity", character.getDexterity());
+                characterJson.put("level", character.getLevel());
+                characterJson.put("experience", character.getExperience());
                 charactersJson.put(characterJson);
             }
             accountJson.put("characters", charactersJson);

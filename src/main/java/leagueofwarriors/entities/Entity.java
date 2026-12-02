@@ -79,6 +79,11 @@ public abstract class Entity implements Battle {
         mana = Math.min(maxMana, mana + amount);
     }
 
+    protected void increaseMaxStats(int lifeAmount, int manaAmount) {
+        maxLife += lifeAmount;
+        maxMana += manaAmount;
+    }
+
     protected void reduceLife(int amount) {
         life -= amount;
     }

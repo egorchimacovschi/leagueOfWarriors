@@ -1,6 +1,6 @@
 # League of Warriors
 
-A command-line text-adventure game in Java.
+A command-line text-adventure game in Java,.
 
 Log in, pick a character, explore a random map, fight enemies with attacks and spells, and reach the portal to win.
 
@@ -11,9 +11,9 @@ Log in, pick a character, explore a random map, fight enemies with attacks and s
 - Three classes: Warrior, Mage, Rogue
 - Random maps, 3 to 10 cells per side
 - Turn-based combat with Fire, Ice and Earth spells
+- Experience and levels: each level-up grants +1 strength, +1 charisma, +1 dexterity, +10 max life and +5 max mana (no automatic healing)
 - Sanctuaries that restore life and mana
-- Experience and levels
-- Progress saved to `accounts.json` on exit
+- Level and experience are saved to `accounts.json` on exit
 - Bad input never crashes the game
 
 ## Requirements
@@ -102,15 +102,17 @@ A JSON array of accounts:
         "maxLife": 100,
         "strength": 8,
         "charisma": 3,
-        "dexterity": 4
+        "dexterity": 4,
+        "level": 2,
+        "experience": 40
       }
     ]
   }
 ]
 ```
 
-`favoriteGames`, `mapsCompleted` and `characters` are optional.
-`class` is `Warrior`, `Mage` or `Rogue`.
+`favoriteGames`, `mapsCompleted`, `characters`, `level` and `experience` are optional.
+`level` and `experience` default to 1 and 0. `class` is `Warrior`, `Mage` or `Rogue`.
 
 ## Project structure
 

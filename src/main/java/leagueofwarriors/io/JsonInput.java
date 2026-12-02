@@ -66,12 +66,17 @@ public class JsonInput {
         int charisma = characterJson.getInt("charisma");
         int dexterity = characterJson.getInt("dexterity");
         String type = characterJson.getString("class");
+        int level = characterJson.optInt("level", 1);
+        int experience = characterJson.optInt("experience", 0);
 
-        return switch (type) {
+        Character character = switch (type) {
             case "Warrior" -> new Warrior(name, maxMana, maxLife, strength, charisma, dexterity);
             case "Mage" -> new Mage(name, maxMana, maxLife, strength, charisma, dexterity);
             case "Rogue" -> new Rogue(name, maxMana, maxLife, strength, charisma, dexterity);
             default -> throw new IllegalArgumentException("Unknown character class: " + type);
         };
+
+        character.restoreProgress(level, experience);
+        return character;
     }
 }

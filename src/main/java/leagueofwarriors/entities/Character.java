@@ -44,15 +44,28 @@ public abstract class Character extends Entity {
         return dexterity;
     }
 
-    public void gainExperience(int amount) {
+    public int gainExperience(int amount) {
         experience += amount;
 
+        int levelsGained = 0;
         int threshold = level * 100;
 
         while (experience >= threshold) {
             experience -= threshold;
             level++;
+            levelsGained++;
+            strength++;
+            charisma++;
+            dexterity++;
+            increaseMaxStats(10, 5);
             threshold = level * 100;
         }
+
+        return levelsGained;
+    }
+
+    public void restoreProgress(int level, int experience) {
+        this.level = level;
+        this.experience = experience;
     }
 }

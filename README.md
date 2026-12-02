@@ -1,6 +1,6 @@
 # League of Warriors
 
-A command-line text-adventure game in Java,.
+A command-line text-adventure game in Java.
 
 Log in, pick a character, explore a random map, fight enemies with attacks and spells, and reach the portal to win.
 

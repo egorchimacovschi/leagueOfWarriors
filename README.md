@@ -87,10 +87,10 @@ A JSON array of accounts:
 [
   {
     "credentials": {
-      "email": "marcel@yahoo.com",
-      "password": "6K7GUxjsAc"
+      "email": "player@example.com",
+      "password": "change-me"
     },
-    "name": "Marcel",
+    "name": "Alex",
     "country": "Romania",
     "favoriteGames": ["Metin"],
     "mapsCompleted": 15,
@@ -132,4 +132,4 @@ Source is in `src/main/java/leagueofwarriors/`:
 - Each element is its own `Spell` subclass, and immunity is checked with `instanceof`.
 - `Grid` extends `ArrayList<ArrayList<Cell>>` and is built with `Grid.generateRandom()`.
 - `InvalidCommandException` and `ImpossibleMove` are checked exceptions caught in `Game`.
-- `Game` reads and writes the console directly. Part II (adding a UI) will need that moved behind an interface.
+- `Game` reads and writes the console directly. Adding a UI would need that moved behind an interface.
